@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="340" viewBox="0 0 1040 340" role="img" aria-labelledby="title description">
+<title id="title">CAUCE · Local personal finance</title>
+<desc id="description">An example of a €90 transfer from an account to a prepaid card. Two ledger entries, zero expense.</desc>
+<defs>
+ <linearGradient id="sea" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#092b39"/><stop offset="1" stop-color="#006b64"/></linearGradient>
+ <clipPath id="crop"><rect width="1040" height="340" rx="26"/></clipPath>
+</defs>
+<g clip-path="url(#crop)" font-family="Inter, Arial, sans-serif">
+ <rect width="1040" height="340" fill="url(#sea)"/>
+ <g fill="none" stroke="#73f5d2" stroke-width="1" opacity=".16">
+ <path d="M-20 305 C 420 389,400 30,1080 -5"/>
+<path d="M-20 309 C 420 392,400 44,1080 2"/>
+<path d="M-20 313 C 420 395,400 58,1080 9"/>
+<path d="M-20 317 C 420 398,400 72,1080 16"/>
+<path d="M-20 321 C 420 401,400 86,1080 23"/>
+<path d="M-20 325 C 420 404,400 100,1080 30"/>
+<path d="M-20 329 C 420 407,400 114,1080 37"/>
+<path d="M-20 333 C 420 410,400 128,1080 44"/>
+<path d="M-20 337 C 420 413,400 142,1080 51"/>
+<path d="M-20 341 C 420 416,400 156,1080 58"/>
+<path d="M-20 345 C 420 419,400 170,1080 65"/>
+<path d="M-20 349 C 420 422,400 184,1080 72"/>
+<path d="M-20 353 C 420 425,400 198,1080 79"/>
+<path d="M-20 357 C 420 428,400 212,1080 86"/>
+<path d="M-20 361 C 420 431,400 226,1080 93"/>
+<path d="M-20 365 C 420 434,400 240,1080 100"/>
+<path d="M-20 369 C 420 437,400 254,1080 107"/>
+<path d="M-20 373 C 420 440,400 268,1080 114"/>
+ </g>
+ <g transform="translate(48 45) scale(1.48)">
+ <rect width="40" height="40" rx="11" fill="#00796d"/>
+ <path d="M22 6L7 26Q15 23 22 24Z M25 14L34 26L25 24Z" fill="#fff"/><path d="M7 29Q20 25 34 29Q21 39 7 29Z" fill="#9bffdf"/>
+ </g>
+ <g fill="#fff" font-weight="700">
+ <text x="123" y="88" font-size="35" letter-spacing="6">CAUCE</text>
+ <text x="48" y="175" font-size="40">Personal finance</text>
+ <text x="48" y="222" font-size="40">on your device.</text>
+ </g>
+ <text x="49" y="285" font-size="19" fill="#a2f6df">Android   ·   iPhone PWA   ·   11 languages</text>
+ <rect x="543" y="38" width="450" height="264" rx="21" fill="#f3fbf9"/>
+ <text x="572" y="80" fill="#126c61" font-size="16" letter-spacing="1.8" font-weight="700">PREPAID TOP-UP  /  EXAMPLE</text>
+ <g fill="#153742" font-size="21">
+ <text x="572" y="134">05 Dec  ·  Bank account</text><text x="963" y="134" text-anchor="end" font-weight="700">−€90</text>
+ <text x="572" y="180">07 Dec  ·  Prepaid card</text><text x="963" y="180" text-anchor="end" font-weight="700">+€90</text></g>
+ <path d="M572 208H963" stroke="#bfded9"/>
+ <g fill="#006c5f" font-weight="700"><text x="572" y="260" font-size="23">Net expense</text><text x="963" y="261" text-anchor="end" font-size="33">€0</text></g>
+</g></svg>

@@ -1,0 +1,13 @@
+{
+  "dependencies": {
+    "@noble/hashes": "^1.8.0",
+    "esbuild": "^0.25.12",
+    "fflate": "^0.8.2",
+    "pdfjs-dist": "^5.4.624"
+  },
+  "name": "cauce-web-tooling",
+  "private": true,
+  "scripts": {
+    "build": "esbuild bundle.mjs --minify --bundle --outfile=../web/bundle.js && esbuild pdf.mjs --minify --bundle --define:import.meta.url=location.href --outfile=../web/pdf.js"
+  }
+}

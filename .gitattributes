@@ -1,0 +1,13 @@
+* text=auto
+*.bat text eol=crlf
+gradlew text eol=lf
+*.html text eol=lf
+*.js text eol=lf
+*.java text eol=lf
+*.mjs text eol=lf
+*.jar binary
+*.xlsx binary
+*.pdf binary
+*.png binary
+web/pdf.js linguist-vendored
+web/bundle.js linguist-vendored
