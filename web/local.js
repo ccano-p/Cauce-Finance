@@ -176,7 +176,7 @@ window.Native=(()=>{
  }
  function finishImport(ids){
   const selected=new Set(JSON.parse(ids)),batch=filesPending,k=master;filesPending=[]
-  chain=chain.then(async()=>{
+  const work=chain=chain.then(async()=>{
    if(failed)return
    await cleanup()
    for(const [id,f] of batch)if(selected.has(id)){
@@ -184,6 +184,7 @@ window.Native=(()=>{
     await put('file:'+id,{expires:Date.now()+604800000,bytes})
    }
   }).catch(()=>flash('No se pudo conservar la copia temporal del extracto.'))
+  work.then(()=>{if(work===chain)$('writing').hidden=true})
  }
  function download(bytes,name,mime){
   if(tmpURL)URL.revokeObjectURL(tmpURL)
@@ -264,7 +265,7 @@ window.Native=(()=>{
    form(!meta)
   }catch{$('authHelp').textContent='No se pudo abrir el almacenamiento. Vuelve a abrir Cauce sin navegación privada.'}
  }
- return {start,read:()=>plain,save,pick,finishImport,backup,lock,changePin,fingerprints:CauceIO.fingerprints,
+ return {start,clearFiles:()=>{filesPending=[]},read:()=>plain,save,pick,finishImport,backup,lock,changePin,fingerprints:CauceIO.fingerprints,
   exportExcel:text=>download(CauceIO.excel(JSON.parse(text)),'Cauce-'+localDayIOS()+'.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'),
   active:()=>booted&&!locking}
 })()

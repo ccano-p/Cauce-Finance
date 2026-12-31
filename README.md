@@ -8,6 +8,14 @@ CAUCE is a personal finance app for Android and the iPhone home screen. It reads
 
 **Why reconciliation matters.** Sending €90 to a prepaid card produces two entries. The card issuer may post the credit days later. CAUCE keeps both entries for the individual balances and counts neither as spending. It matches identified top-ups across accounts by amount, sign and date, consuming each match once.
 
+## Shared accounts · 0.5.2
+
+The home screen separates personal funds from shared balances. Pick an entire household or a single account or card. The same selection follows you into activity, analysis, categories and planning. Each household has its own category tree, icons, budgets and recurring expense targets. Personal savings and trips stay private.
+
+For example, start with €500 in a personal account and €60 in a household. Contribute €100 from that account. The personal balance becomes €400 and the household balance becomes €160. When another member spends €20 on groceries, only the household balance changes, to €140. Both users can review the expense without counting it twice in their personal spending.
+
+**Optional sync.** This public build starts without a service URL. The [Worker and setup guide](server/README.md) show how to connect two installations to your own service. Invitations require administrator approval. Editors can change shared data and viewers can read it.
+
 ## What you can try
 
 - Import CSV, TSV, TXT, XLSX or text-based PDF statements. Review the column mapping and assign each file to an account.
@@ -69,8 +77,8 @@ The test covers all four fixtures, matching, totals, duplicate detection, langua
 
 ## Scope and privacy
 
-This is a portfolio build based on version 0.4.0, with synthetic fixtures and an empty preference profile. It is designed for EUR statements and primarily Spanish banking descriptions. Eleven interface languages do not imply support for every bank layout. Check ambiguous matches before relying on summaries.
+This is a portfolio build based on version 0.5.2, with synthetic fixtures and an empty preference profile. It is designed for EUR statements and primarily Spanish banking descriptions. Eleven interface languages do not imply support for every bank layout. Check ambiguous matches before relying on summaries.
 
-Records stay on the device. There is no automatic cloud recovery. Keep an encrypted `.cauce` backup outside the device. Never commit statements, backups, profile files or signing keys. Use synthetic data when reporting a problem.
+Personal records stay on the device. When sharing is enabled, encrypted household records and membership metadata are stored by the configured service. There is no automatic cloud recovery. Keep an encrypted `.cauce` backup outside the device. Never commit statements, backups, profile files or signing keys. Use synthetic data when reporting a problem.
 
 Third-party notices are listed in [engineering notes](docs/engineering.md).

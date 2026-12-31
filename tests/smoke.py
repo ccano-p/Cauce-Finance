@@ -51,11 +51,16 @@ def test(browser, url):
         page.evaluate("saveAccount(-1)")
 
     assert load(page, "Ejemplo_cuenta.csv", "Ejemplo_prepago.pdf") == [8, 0, 1]
-    page.evaluate("importNow(); savingsStart={cents:100000}; root('home')")
+    page.evaluate("importNow(); year=2026; period=12; savingsStart={cents:100000}; root('home')")
     assert page.evaluate("[stats().inc,stats().expense,stats().diff,savingsTotal().total]") == [
         1600, 67.50, 1282.50, 1250
     ]
     assert page.evaluate("[bal(0),bal(1),pend().length]") == [1202.50, 80, 1]
+    # The portfolio build must work without a hosted service.
+    page.evaluate("HH.directory(); HH.run('create')")
+    assert "server/README.md" in page.inner_text("#shade")
+    page.evaluate("closeSheet(); HH.run('exit')")
+    assert page.evaluate("Object.keys(confirmedDetails).length === 0")
     original = page.evaluate("snapshot()")
     for code in LANGS:
         page.evaluate("root('more')")
