@@ -182,6 +182,58 @@ public final class MainActivity extends Activity {
         }catch(Exception e){if(out!=null)state.failWrite(out);return false;}
     }
     public final class Bridge {
+        @JavascriptInterface public void house(final int id, final String host, final String payload){
+            if(!unlocked||!active||host==null||!host.matches("https://[a-z0-9-]{1,63}\\.[a-z0-9-]{1,63}\\.workers\\.dev")||payload==null||payload.length()>1850000)return;
+            io.execute(()->{
+                int code=0;String reply="{}";javax.net.ssl.HttpsURLConnection con=null;
+                try{
+                    if(!unlocked)return;
+                    JSONObject in=new JSONObject(payload);
+                    for(Iterator<String> it=in.keys();it.hasNext();){
+                        String k=it.next();
+                        if(!Arrays.asList("op","uid","sid","token","link","alias","rev","config","book","target","role","kind").contains(k))throw new IOException();
+                    }
+                    if(!in.getString("sid").matches("[a-f0-9]{32}")||!in.getString("token").matches("[a-f0-9]{64}"))throw new IOException();
+                    con=(javax.net.ssl.HttpsURLConnection)new java.net.URL(host+"/v1").openConnection();
+                    con.setInstanceFollowRedirects(false);con.setConnectTimeout(8500);con.setReadTimeout(18000);
+                    con.setRequestMethod("POST");con.setUseCaches(false);con.setDoOutput(true);
+                    con.setRequestProperty("Content-Type","application/json");
+                    byte[] data=payload.getBytes(StandardCharsets.UTF_8);con.setFixedLengthStreamingMode(data.length);
+                    try(OutputStream out=con.getOutputStream()){out.write(data);}
+                    code=con.getResponseCode();
+                    if(code>=200&&code<300)try(InputStream s=con.getInputStream()){reply=new String(Workbook.read(s,2100000),StandardCharsets.UTF_8);}
+                }catch(Exception e){code=0;}
+                finally{if(con!=null)con.disconnect();}
+                js("HH.response("+id+","+code+","+JSONObject.quote(reply).replace("\u2028","\\u2028").replace("\u2029","\\u2029")+")");
+            });
+        }
+        @JavascriptInterface public void shareHouse(String link){
+            if(!unlocked||link==null||!link.matches("https://[a-z0-9-]{1,63}\\.[a-z0-9-]{1,63}\\.workers\\.dev/#cauce=[a-f0-9]{32}\\.[a-f0-9]{64}\\.[a-f0-9]{64}"))return;
+            later(()->{
+                Intent send=new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT,link);
+                try{startActivity(Intent.createChooser(send,"CAUCE"));}catch(ActivityNotFoundException e){message("CAUCE");}
+            });
+        }
+        @JavascriptInterface public void copyHouse(String link){
+            if(!unlocked||link==null||link.length()>520||!link.contains("/#cauce="))return;
+            later(()->{ClipData clip=ClipData.newPlainText("CAUCE",link);
+                if(Build.VERSION.SDK_INT>=33){PersistableBundle flags=new PersistableBundle();flags.putBoolean("android.content.extra.IS_SENSITIVE",true);clip.getDescription().setExtras(flags);}
+                getSystemService(android.content.ClipboardManager.class).setPrimaryClip(clip);});
+        }
+        @JavascriptInterface public void askHouseAlerts(){
+            if(unlocked&&Build.VERSION.SDK_INT>=33&&checkSelfPermission("android.permission.POST_NOTIFICATIONS")!=0)
+                later(()->requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"},78));
+        }
+        @JavascriptInterface public void houseAlert(String msg){
+            if(!unlocked||!active||msg==null||msg.length()>160)return;
+            later(()->{
+                NotificationManager nm=getSystemService(NotificationManager.class);
+                nm.createNotificationChannel(new NotificationChannel("house","CAUCE",NotificationManager.IMPORTANCE_DEFAULT));
+                if(nm.areNotificationsEnabled())nm.notify(501,new Notification.Builder(MainActivity.this,"house").setSmallIcon(getApplicationInfo().icon)
+                    .setContentTitle("CAUCE").setVisibility(Notification.VISIBILITY_PRIVATE).setContentText(msg).build());
+            });
+        }
+
         @JavascriptInterface public String language(){return Lang.codes[Lang.index];}
         @JavascriptInterface public void setLanguage(String s){
           if(!unlocked)return;
@@ -298,7 +350,7 @@ public final class MainActivity extends Activity {
                 try(InputStream s=getContentResolver().openInputStream(uri)){encrypted=Workbook.read(s,Vault.MAX+1024);}
                 byte[] decoded=Vault.restore(pass,encrypted);
                 JSONObject obj=new JSONObject(new String(decoded,StandardCharsets.UTF_8));
-                if(obj.getInt("version")!=1||obj.getJSONArray("accounts").length()==0||obj.getJSONArray("events")==null)throw new IOException();
+                if(obj.getInt("version")!=1||(obj.getJSONArray("accounts").length()==0&&(!obj.has("houses")||obj.getJSONArray("houses").length()==0))||obj.getJSONArray("events")==null)throw new IOException();
                 js("offerRestore("+JSONObject.quote(obj.toString()).replace("\u2028","\\u2028").replace("\u2029","\\u2029")+")");return;
             }
             byte[] result;

@@ -60,7 +60,7 @@ final class Gate extends ScrollView {
         logo.setOutlineProvider(new ViewOutlineProvider(){
             public void getOutline(View v,Outline o){o.setRoundRect(0,0,v.getWidth(),v.getHeight(),dp(16));}
         });logo.setClipToOutline(true);brand.addView(logo,box(50,50,0));
-        TextView name=label("Cauce",32,WHITE,true);name.setLetterSpacing(-0.04f);name.setPadding(dp(12),0,0,0);
+        TextView name=label("CAUCE",32,WHITE,true);name.setLetterSpacing(-0.04f);name.setPadding(dp(12),0,0,0);
         brand.addView(name);col.addView(brand);
         language=label("",16,WHITE,true);
         action(language,v->{

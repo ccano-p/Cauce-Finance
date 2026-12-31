@@ -10,7 +10,7 @@
 | Files | [StatementFiles.java](../android/app/src/main/java/es/cauce/finanzas/StatementFiles.java) and Workbook | [io.js](../web/io.js), fflate and PDF.js |
 | Presentation and finance | [cauce.html](../android/app/src/main/assets/cauce.html) inside WebView | [index.html](../web/index.html) |
 | Local state | [Vault.java](../android/app/src/main/java/es/cauce/finanzas/Vault.java), Android Keystore and AtomicFile | Web Crypto and IndexedDB |
-| Offline resources | Packaged assets, no INTERNET permission | [sw.js](../web/sw.js) and Cache Storage |
+| Offline resources | Packaged assets, INTERNET permission for the optional native sync bridge | [sw.js](../web/sw.js) and Cache Storage |
 
 Both HTML entry points implement the same finance pipeline. They are separate copies. A change to one does not automatically update the other. The Android JavaScript bridge exposes a narrow set of operations through `window.Native`. The web adapter implements corresponding browser operations. Android supports system biometrics where available. The PWA uses a PIN or password.
 
@@ -27,7 +27,15 @@ Both HTML entry points implement the same finance pipeline. They are separate co
 
 The portfolio edition contains no historical transaction fingerprints. Personal corrections and user-imported profiles must remain out of source control. The original source documents stay under the user's control. The application schedules cleanup of internal temporary copies after seven days. The actual deletion time depends on when the device or browser can run the cleanup.
 
-A portable `.cauce` file uses a separate password and contains encrypted application state. Restoring replaces the destination data. Test recovery in an empty installation. The Android and web editions do not synchronize. Clearing site data, changing origins or removing the app may make the local records unavailable. Use synthetic data for evaluation. This project has not undergone an independent security audit.
+A portable `.cauce` file uses a separate password and contains encrypted application state. Restoring replaces the destination data. Test recovery in an empty installation. Only linked shared spaces synchronize across installations. An alias cannot restore a lost device. Clearing site data, changing origins or removing the app may make the local records unavailable. Use synthetic data for evaluation. This project has not undergone an independent security audit.
+
+## Shared data flow
+
+The shared module (HH) uses its own list of households. It never includes these accounts in the personal balance calculation. Filtering by a shared card uses the card ID within its space. The shared category catalog belongs to the space. Budget targets can also specify a card or account. The catalog upgrade preserves existing detail IDs for historical entries.
+
+The client sends encrypted configuration and ledger documents over HTTPS. The Worker maintains membership, pending requests, permissions and revisions in one Durable Object per household. Updates carry the previous revision. A stale write returns HTTP 409 so the client can refresh. The service can observe metadata including member identifiers, roles, request timing and document sizes.
+
+The personal dashboard reads a cached balance. Opening a linked space triggers a refresh and polling while visible. After a failed refresh the cached data is available for viewing. The [deployment guide](../server/README.md) covers the optional backend.
 
 ## Languages
 
